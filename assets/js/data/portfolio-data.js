@@ -294,7 +294,7 @@ window.Portfolio.data = {
     "phone": "+62 895-3355-37728",
     "linkedin": "https://www.linkedin.com/in/alvindy",
     "languages": "Bahasa Indonesia (Native), Bahasa Inggris (Basic)",
-    "photo": "",
+    "photo": "assets/images/Potret Profesional Pria Bersetelan Hitam.png",
     "cv": "assets/documents/CV-Alvin-Dwi-Yunianto.docx"
   },
   "educationInfo": {
