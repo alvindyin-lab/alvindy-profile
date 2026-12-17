@@ -190,6 +190,14 @@
 }
 
 
+.portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+
 /* Portrait Background Overlay */
 
 .portrait-frame::before {
