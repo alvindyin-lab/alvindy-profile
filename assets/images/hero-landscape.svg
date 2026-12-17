@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#16456e"/><stop offset="1" stop-color="#0b1c31"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#164463"/><stop offset="1" stop-color="#0a1727"/></linearGradient><linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#486482"/><stop offset="1" stop-color="#102a44"/></linearGradient><radialGradient id="glow"><stop stop-color="#79c6ff" stop-opacity=".22"/><stop offset="1" stop-color="#79c6ff" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#sky)" d="M0 0H1440V720H0z"/><ellipse cx="1100" cy="160" rx="460" ry="300" fill="url(#glow)"/>
+  <path d="M0 380 220 190 350 322 552 145 750 315 950 105 1100 250 1260 145 1440 300V510H0Z" fill="url(#mountain)"/>
+  <path d="m552 145-69 120 69-30 65 55zm398-40-94 127 94-36 74 24zm310 40-47 78 47-20 47 27z" fill="#a3b7ca" opacity=".25"/>
+  <path d="M0 420 170 335 345 425 550 300 715 433 890 345 1060 460 1260 320 1440 395V590H0Z" fill="#112a42"/>
+  <path d="M0 480H1440V720H0Z" fill="url(#water)"/><path d="M0 531Q300 509 630 539T1440 516M0 586Q300 557 650 588T1440 570M0 644Q260 625 500 647T1440 619" fill="none" stroke="#74b0d1" stroke-opacity=".12" stroke-width="2"/>
+</svg>
