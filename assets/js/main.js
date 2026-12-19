@@ -245,11 +245,11 @@
 
             <div class="tag-row">
                 ${c.tags(
-                    data.education
-                        .replace('Mata kuliah yang relevan: ', '')
-                        .replace(/\.$/, '')
-                        .split(', ')
-                )}
+            data.education
+                .replace('Mata kuliah yang relevan: ', '')
+                .replace(/\.$/, '')
+                .split(', ')
+        )}
             </div>
 
         </div>
@@ -258,12 +258,14 @@
 
 
     /* ==================================================
-       13. CERTIFICATION SECTION
-       ================================================== */
+    13. CERTIFICATION SECTION
+    ================================================== */
 
-    render(
-        '#certification',
-        `
+    render("#certification", `
+
+    <!-- Informasi sertifikasi - sisi kiri -->
+    <div class="cert-info">
+
         <div class="label">
             ${e(cert.period)}
         </div>
@@ -277,16 +279,30 @@
         </p>
 
         <div class="tag-row">
+
             ${c.tags(
-                data.cert
-                    .replace('Kompetensi: ', '')
-                    .replace(/\.$/, '')
-                    .replace(', dan ', ', ')
-                    .split(', ')
-            )}
+        data.cert
+            .replace("Kompetensi: ", "")
+            .replace(/\.$/, "")
+            .replace(", dan ", ", ")
+            .split(", ")
+    )}
+
         </div>
-        `
-    );
+
+    </div>
+
+    <!-- Dokumentasi sertifikasi - sisi kanan -->
+    <div class="cert-media">
+
+        ${P.gallery.render(
+        cert.title,
+        cert.images || []
+    )}
+
+    </div>
+
+`);
 
 
     /* ==================================================
@@ -345,19 +361,17 @@
 
             [
                 'work',
-                `Profesional (${
-                    data.experience.filter(
-                        x => x.kind === 'work'
-                    ).length
+                `Profesional (${data.experience.filter(
+                    x => x.kind === 'work'
+                ).length
                 })`
             ],
 
             [
                 'org',
-                `Organisasi (${
-                    data.experience.filter(
-                        x => x.kind === 'org'
-                    ).length
+                `Organisasi (${data.experience.filter(
+                    x => x.kind === 'org'
+                ).length
                 })`
             ]
         ],
@@ -406,10 +420,16 @@
     );
 
     // Render penghargaan dan prestasi.
+
     render(
-        '#award-list',
-        data.awards.map(c.awardCard).join('')
+        "#award-list",
+        data.awards.map(c.awardCard).join("")
     );
+
+
+    /* Initialize documentation gallery */
+
+    P.gallery.init();
 
 
     /* ==================================================
