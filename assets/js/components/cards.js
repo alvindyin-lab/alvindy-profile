@@ -141,11 +141,11 @@
 
                 <ul>
                     ${item.details
-                        .map(detail => `
+            .map(detail => `
                             <li>${e(detail)}</li>
                         `)
-                        .join('')
-                    }
+            .join('')
+        }
                 </ul>
 
             </div>
@@ -571,22 +571,22 @@
 
                 ${href
 
-                    ? `
+            ? `
                         <a
                             href="${e(href)}"
                             ${href.startsWith('https:')
-                                ? 'target="_blank" rel="noopener noreferrer"'
-                                : ''}
+                ? 'target="_blank" rel="noopener noreferrer"'
+                : ''}
                         >
                             ${e(value)}
                         </a>
                     `
 
-                    : `
+            : `
                         <span>${e(value)}</span>
                     `
 
-                }
+        }
 
             </div>
 
@@ -608,8 +608,8 @@
             <div class="icon-tile">
 
                 ${icon(
-                    ['target', 'users', 'tools', 'globe'][index]
-                )}
+        ['target', 'users', 'tools', 'globe'][index]
+    )}
 
             </div>
 
@@ -634,20 +634,51 @@
        12. AWARD CARD COMPONENT
        ================================================== */
 
-    const awardCard = award => `
+    const awardCard = award => {
 
+        const title =
+            typeof award === "string"
+                ? award
+                : award.title;
+
+        const images =
+            typeof award === "string"
+                ? []
+                : award.images || [];
+
+        return `
         <div class="award">
 
-            <span
-                class="award-icon"
-                aria-hidden="true"
-            >✧</span>
+            <div class="award-heading">
 
-            <strong>${e(award)}</strong>
+    <span class="award-icon" aria-hidden="true">
+        ✧
+    </span>
+
+    <div class="award-info">
+
+        <strong class="award-title">
+            ${e(award.title.replace(/\s*\(\d{4}\)\.?\s*$/, ''))}
+        </strong>
+
+        <span class="award-year">
+            ${e(award.year || award.title.match(/\((\d{4})\)/)?.[1] || '')}
+        </span>
+
+    </div>
+
+</div>
+
+            <div class="award-documentation">
+
+                ${P.gallery.render(title, images)}
+
+            </div>
 
         </div>
-
     `;
+
+    };
 
 
     /* ==================================================
