@@ -479,3 +479,44 @@
         padding: 15px 0;
     }
 }
+
+/* ==================================================
+   RESPONSIVE AWARD GALLERY
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    .award {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .award-documentation {
+        justify-content: flex-start;
+        padding-left: 30px;
+    }
+
+    .award-documentation .gallery-track::before {
+        display: none;
+    }
+
+}
+
+/* Responsive Certification */
+
+@media (max-width: 768px) {
+
+    .cert-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cert-media {
+        justify-content: flex-start;
+    }
+
+    .cert-media > * {
+        margin-left: 0;
+    }
+
+}
