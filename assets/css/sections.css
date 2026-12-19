@@ -911,14 +911,26 @@
 
 .recognition {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 20px;
+}
+
+.recognition > * {
+    min-width: 0;
+    width: 100%;
 }
 
 
 /* Recognition Card Containers */
 
-.award-panel,
+.award-panel {
+    padding: 6px 24px;
+}
+
+
+/* Certification Panel */
+
 .cert-card {
     padding: 24px;
 }
@@ -931,33 +943,113 @@
 }
 
 
-/* Individual Award */
+/* ==================================================
+   AWARD LIST
+================================================== */
 
 .award {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 12px;
-    padding: 12px 0;
+
+    gap: 24px;
+    padding: 14px 0;
+
     border-bottom: 1px solid var(--line);
+    font-size: .88rem;
+}
+
+.award:first-child {
+    padding-top: 12px;
 }
 
 .award:last-child {
+    padding-bottom: 12px;
     border-bottom: 0;
 }
-
-
-/* Award Title */
 
 .award strong {
     font-weight: 550;
 }
 
+/* Award Heading */
 
-/* Award Icon */
+.award-heading {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+    min-width: 0;
+}
+
+.award-heading strong {
+    font-weight: 550;
+    line-height: 1.6;
+}
 
 .award-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    height: 1.5rem;
+
     color: var(--accent-light);
     font-size: 1.2rem;
+    line-height: 1;
+
+    flex-shrink: 0;
+}
+
+/* ==================================================
+   AWARD INFORMATION
+   ================================================== */
+
+.award-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+    min-width: 0;
+}
+
+.award-title {
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+}
+
+.award-year {
+    display: block;
+
+    color: var(--accent-light);
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.award-year:empty {
+    display: none;
+}
+
+
+/* Award documentation */
+
+.award-documentation {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+}
+
+.award-documentation:empty {
+    display: none;
 }
 
 
@@ -1027,4 +1119,42 @@
     line-height: 1.8;
     color: var(--muted);
     text-align: center;
+}
+
+
+/* ========================================
+   CERTIFICATION LAYOUT
+======================================== */
+
+.cert-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 24px;
+}
+
+/* Informasi sertifikasi - sisi kiri */
+
+.cert-info {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Dokumentasi sertifikasi - sisi kanan */
+
+.cert-media {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+    width: 100%;
+}
+
+/* Responsive certification */
+
+@media (max-width: 768px) {
+    .cert-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
 }
