@@ -165,13 +165,54 @@ window.Portfolio.data = {
       ]
     }
   ],
-  "awards": [
-    "Top 3 Sales Performance – Internet Rakyat (2026).",
-    "Duta Favorit Putera – Duta UMKM Jawa Timur (2024).",
-    "Best Social Project – Duta UMKM Jawa Timur (2024).",
-    "Runner Up Putera Kampus Unusida (2024).",
-    "Runner Up Duta Fakultas Ekonomi Unusida (2023)."
+
+  awards: [
+    {
+      title: "Top 3 Sales Performance – Internet Rakyat (2026).",
+
+      images: [
+        "assets/images/achievements/sales-performance/sales-performance1.jpeg"
+      ]
+    },
+
+    {
+      title: "Duta Favorit Putera – Duta UMKM Jawa Timur (2024).",
+
+      images: [
+        "assets/images/achievements/duta-favorit/duta-favorit1.jpg",
+        "assets/images/achievements/duta-favorit/duta-favorit2.jpg"
+      ]
+    },
+
+    {
+      title: "Best Social Project – Duta UMKM Jawa Timur (2024).",
+
+      images: [
+        "assets/images/achievements/best-social-project/best-social-project1.jpg",
+        "assets/images/achievements/best-social-project/best-social-project2.jpg"
+      ]
+    },
+
+    {
+      title: "Runner Up Putera Kampus Unusida (2024).",
+
+      images: [
+        "assets/images/achievements/putera-kampus/putera-kampus1.jpg"
+      ]
+    },
+
+    {
+      title: "Runner Up Duta Fakultas Ekonomi Unusida (2023).",
+
+      images: [
+        "assets/images/achievements/duta-fe/duta-fe1.jpeg",
+        "assets/images/achievements/duta-fe/duta-fe2.jpeg",
+        "assets/images/achievements/duta-fe/duta-fe3.jpeg",
+        "assets/images/achievements/duta-fe/duta-fe4.jpeg"
+      ]
+    }
   ],
+
   "cert": "Kompetensi: Marketing Fundamentals, Advertising Planning, Creative Strategy, Media Planning & Buying, Sales Planning, dan Digital Customer Service.",
   "projects": [
     {
@@ -307,7 +348,12 @@ window.Portfolio.data = {
   },
   "certification": {
     "title": "Sertifikasi Kompetensi Digital Marketing – BNSP",
-    "institution": "Lembaga Sertifikat Profesi Teknologi Data Digital Indonesia",
-    "period": "2026–2029"
+    "institution": "Badan Nasional Sertifikasi Profesi",
+    "period": "2026–2029",
+
+    "images": [
+      "assets/images/certifications/bnsp-dm/bnsp-dm-alvindy1.jpg",
+      "assets/images/certifications/bnsp-dm/bnsp-dm-alvindy2.jpg"
+    ]
   }
 };
