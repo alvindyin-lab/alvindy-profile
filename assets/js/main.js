@@ -16,6 +16,7 @@
     const P = window.Portfolio;
     const data = P.data;
     const c = P.components;
+    const pdf = P.pdfViewer;
 
 
     /* ==================================================
@@ -256,6 +257,22 @@
         `
     );
 
+    // ==================================================
+    // PDF DOCUMENT RENDERER
+    // ==================================================
+
+    function renderPDFDocuments(documents = []) {
+
+        return documents
+            .filter(doc => doc.type === "pdf")
+            .map(doc => pdf.pdfCard(
+                doc.src,
+                doc.title
+            ))
+            .join("");
+
+    }
+
 
     /* ==================================================
     13. CERTIFICATION SECTION
@@ -292,15 +309,24 @@
 
     </div>
 
-    <!-- Dokumentasi sertifikasi - sisi kanan -->
-    <div class="cert-media">
+    
+<!-- Dokumentasi sertifikasi - sisi kanan -->
+<div class="cert-media">
 
-        ${P.gallery.render(
-        cert.title,
-        cert.images || []
-    )}
+    ${cert.documents?.some(doc => doc.type === "pdf")
 
-    </div>
+            ? `<div class="pdf-document-list">
+                ${renderPDFDocuments(cert.documents)}
+               </div>`
+
+            : P.gallery.render(
+                cert.title,
+                cert.images || []
+            )
+        }
+
+</div>
+
 
 `);
 
@@ -427,9 +453,18 @@
     );
 
 
+
     /* Initialize documentation gallery */
 
     P.gallery.init();
+
+
+    /* Initialize PDF Viewer */
+
+    pdf.initPDFViewer();
+
+    pdf.renderThumbnails();
+
 
 
     /* ==================================================
