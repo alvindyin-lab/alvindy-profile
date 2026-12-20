@@ -346,14 +346,20 @@ window.Portfolio.data = {
     "alternatePeriod": "Maret 2026 – Sekarang",
     "gpa": "3,59"
   },
+
   "certification": {
     "title": "Sertifikasi Kompetensi Digital Marketing – BNSP",
     "institution": "Badan Nasional Sertifikasi Profesi",
     "period": "2026–2029",
 
-    "images": [
-      "assets/images/certifications/bnsp-dm/bnsp-dm-alvindy1.jpg",
-      "assets/images/certifications/bnsp-dm/bnsp-dm-alvindy2.jpg"
+    "images": [],
+
+    "documents": [
+      {
+        "type": "pdf",
+        "src": "assets/images/certifications/bnsp-dm/Sertifikasi BNSP_Alvin Dwi Y_compressed.pdf",
+        "title": "Sertifikasi Kompetensi Digital Marketing – BNSP"
+      }
     ]
   }
 };
