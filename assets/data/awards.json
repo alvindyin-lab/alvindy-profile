@@ -1,0 +1,39 @@
+{
+  "awards": [
+    {
+      "title": "Top 3 Sales Performance – Internet Rakyat (2026).",
+      "images": [
+        "assets/images/achievements/sales-performance/sales-performance1.jpeg"
+      ]
+    },
+    {
+      "title": "Duta Favorit Putera – Duta UMKM Jawa Timur (2024).",
+      "images": [
+        "assets/images/achievements/duta-favorit/duta-favorit1.jpg",
+        "assets/images/achievements/duta-favorit/duta-favorit2.jpg"
+      ]
+    },
+    {
+      "title": "Best Social Project – Duta UMKM Jawa Timur (2024).",
+      "images": [
+        "assets/images/achievements/best-social-project/best-social-project1.jpg",
+        "assets/images/achievements/best-social-project/best-social-project2.jpg"
+      ]
+    },
+    {
+      "title": "Runner Up Putera Kampus Unusida (2024).",
+      "images": [
+        "assets/images/achievements/putera-kampus/putera-kampus1.jpg"
+      ]
+    },
+    {
+      "title": "Runner Up Duta Fakultas Ekonomi Unusida (2023).",
+      "images": [
+        "assets/images/achievements/duta-fe/duta-fe1.jpeg",
+        "assets/images/achievements/duta-fe/duta-fe2.jpeg",
+        "assets/images/achievements/duta-fe/duta-fe3.jpeg",
+        "assets/images/achievements/duta-fe/duta-fe4.jpeg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "website": {
+    "heroIntro": "Berorientasi pada pengembangan strategi marketing dan digital marketing untuk meningkatkan brand awareness, engagement, serta mendukung pencapaian target bisnis.",
+    "contactIntro": "Terbuka untuk peluang karier di bidang Marketing, Digital Marketing, dan Creative Media. Siap mengaplikasikan kompetensi, pengalaman, serta kreativitas untuk mendukung pencapaian tujuan perusahaan.",
+    "title": "Alvin Dwi Yunianto | Personal Portfolio",
+    "description": "Profil dan portofolio Alvin Dwi Yunianto — Marketing, Digital Marketing, Creative Media.",
+    "showProjects": false,
+    "showStats": false,
+    "showAffiliations": false,
+    "affiliations": [
+      "Internet Rakyat",
+      "DPD NasDem Sidoarjo",
+      "JNE Surabaya"
+    ]
+  },
+  "stats": [
+    [
+      "500",
+      "Pelanggan layanan internet diakuisisi"
+    ],
+    [
+      "60",
+      "Pelanggan · rekor satu bulan"
+    ],
+    [
+      "Top 3",
+      "Sales performance · 2026"
+    ],
+    [
+      "27",
+      "Pengurus dikoordinasikan bersama ketua BEM"
+    ]
+  ],
+  "navigation": [
+    [
+      "home",
+      "Beranda"
+    ],
+    [
+      "about",
+      "Profil"
+    ],
+    [
+      "skills",
+      "Keahlian"
+    ],
+    [
+      "experience",
+      "Pengalaman"
+    ],
+    [
+      "awards",
+      "Prestasi"
+    ],
+    [
+      "contact",
+      "Kontak"
+    ]
+  ]
+}
