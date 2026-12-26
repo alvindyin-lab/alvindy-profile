@@ -1,0 +1,531 @@
+
+/* ==================================================
+   RESPONSIVE.CSS
+   Alvin Dwi Yunianto — Personal Portfolio
+   ================================================== */
+
+
+/* ==================================================
+   01. SMALL DESKTOP & LARGE TABLET
+   Max Width: 1050px
+   ================================================== */
+
+@media (max-width: 1050px) {
+
+    /* Navigation */
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-inner {
+        gap: 12px;
+    }
+
+    .nav .btn {
+        padding-inline: 12px;
+    }
+
+    /* Container */
+    .wrap {
+        width: calc(100% - 56px);
+    }
+
+    /* Skills Section */
+    .skill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==================================================
+   02. TABLET
+   Max Width: 850px
+   ================================================== */
+
+@media (max-width: 850px) {
+
+    /* Navigation */
+    .nav-inner {
+        min-height: 64px;
+    }
+
+    .nav .btn {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #0b1726;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 28px 18px;
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.open {
+        display: grid;
+        gap: 0;
+    }
+
+    .nav-links a {
+        padding: 12px 0;
+    }
+
+    .nav-links a.active:after {
+        bottom: 6px;
+        right: auto;
+        width: 28px;
+    }
+
+    .mobile-contact {
+        display: block;
+    }
+
+
+    /* Hero Section */
+    .hero-grid {
+        gap: 18px;
+        grid-template-columns: 1.1fr .9fr;
+    }
+
+    .hero-portrait {
+        min-height: 340px;
+    }
+
+    .portrait-frame {
+        height: 310px;
+    }
+
+    .portrait-label {
+        bottom: 0;
+    }
+
+
+    /* About Section */
+    .about-grid {
+        gap: 24px;
+    }
+
+
+    /* Portfolio Section */
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* Section Heading */
+    .section-head {
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .section-head > p {
+        max-width: 650px;
+    }
+
+
+    /* Experience Section */
+
+.experience .exp-header {
+    gap: 12px;
+}
+
+.experience .exp-detail {
+    padding-left: 76px;
+}
+
+}
+
+
+/* ==================================================
+   03. MOBILE
+   Max Width: 600px
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    /* Global Layout */
+    html {
+        scroll-padding-top: 75px;
+    }
+
+    .wrap {
+        width: calc(100% - 36px);
+    }
+
+    .section {
+        padding: 42px 0;
+    }
+
+
+    /* Hero Section */
+    .hero {
+        padding-top: 23px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .hero-copy {
+        padding-bottom: 4px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.65rem, 12vw, 3.8rem);
+    }
+
+    .role {
+        font-size: 1rem;
+    }
+
+    .intro {
+        font-size: .9rem;
+    }
+
+
+    /* Hero Portrait */
+    .hero-portrait {
+        min-height: 300px;
+        margin: 5px auto;
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .portrait-frame {
+        height: 270px;
+        width: 82%;
+    }
+
+    .portrait-label {
+        bottom: 0;
+    }
+
+    .portrait-orbit {
+        inset: 6% 10%;
+    }
+
+
+    /* Statistics Section */
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 18px;
+        margin-top: 25px;
+    }
+
+    .stat {
+        padding: 0 10px 0 16px;
+    }
+
+    .stat:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .stat strong {
+        font-size: 1.6rem;
+    }
+
+    .stat span {
+        font-size: .76rem;
+    }
+
+
+    /* About, Education & Recognition */
+    .about-grid,
+    .education,
+    .recognition {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .education {
+        padding: 19px;
+    }
+
+    .info-card {
+        padding: 8px 17px;
+    }
+
+
+    /* Skills & Portfolio Grid */
+    .skill-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Skills Section */
+    .skill-grid .card {
+        padding: 19px;
+    }
+
+    .skill-grid .tag-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 10px;
+    }
+
+
+    
+/* Experience Section */
+
+.experience .exp-header {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 9px 11px;
+    padding: 15px;
+}
+
+.abbr {
+    width: 38px;
+    height: 38px;
+    font-size: .8rem;
+}
+
+.exp-right {
+    grid-column: 2;
+    text-align: left;
+}
+
+.experience .exp-detail {
+    padding: 0 15px 15px;
+}
+
+.experience h3 {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.exp-detail .experience-description {
+    font-size: .88rem;
+    line-height: 1.75;
+    text-align: left;
+}
+
+
+    /* Portfolio Section */
+    .project-art {
+        height: 155px;
+    }
+
+
+    /* Contact Section */
+    .contact {
+        padding: 45px 0;
+    }
+
+    .contact-actions .btn {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* Affiliations */
+    .affiliations {
+        font-size: .8rem;
+    }
+
+
+    /* Footer */
+    .footer .wrap {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+
+/* ==================================================
+   04. ACCESSIBILITY
+   Reduced Motion Preference
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ==================================================
+   05. PRINT STYLES
+   Print-Friendly Portfolio
+   ================================================== */
+
+@media print {
+
+    /* Color Variables */
+    :root {
+        color-scheme: light;
+
+        --bg: #fff;
+        --alt: #fff;
+        --surface: #fff;
+        --text: #101010;
+        --muted: #353535;
+        --accent-light: #13578e;
+        --line: #ccc;
+        --line-soft: #ddd;
+        --shadow: none;
+    }
+
+
+    /* Hide Unnecessary Elements */
+    .nav,
+    .actions,
+    .hero-portrait,
+    .tabs,
+    .text-link,
+    .footer,
+    .contact-actions,
+    .hero-affiliations,
+    .project-art,
+    .skip,
+    .btn {
+        display: none !important;
+    }
+
+
+    /* Global Layout */
+    .wrap {
+        width: 100%;
+    }
+
+    .section {
+        padding: 20px 0;
+    }
+
+    .section-head {
+        margin-bottom: 15px;
+    }
+
+
+    /* Background & Text Colors */
+    .hero,
+    .contact {
+        background: #fff;
+        color: #101010;
+    }
+
+    .hero h1 span,
+    .role,
+    .stat strong,
+    .stat span {
+        color: #101010;
+    }
+
+
+    /* Section Layout */
+    .hero-grid,
+    .about-grid,
+    .education,
+    .recognition {
+        display: block;
+        min-height: 0;
+    }
+
+
+    /* Hero Section */
+    .hero {
+        padding: 0;
+    }
+
+    .hero-copy {
+        padding: 0;
+    }
+
+
+    /* Statistics Section */
+    .stats {
+        margin-top: 8px;
+    }
+
+
+    /* Card Components */
+    .card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+
+    /* Skills & Portfolio */
+    .skill-grid,
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tag {
+        background: #fff;
+    }
+
+
+    /* Experience Section */
+    .exp-detail {
+        padding-left: 35px;
+    }
+
+    .experience .exp-detail {
+        display: block;
+    }
+
+
+    /* Contact Section */
+    .contact {
+        padding: 15px 0;
+    }
+}
+
+/* ==================================================
+   RESPONSIVE AWARD GALLERY
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    .award {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .award-documentation {
+        justify-content: flex-start;
+        padding-left: 30px;
+    }
+
+    .award-documentation .gallery-track::before {
+        display: none;
+    }
+
+}
+
+/* Responsive Certification */
+
+@media (max-width: 768px) {
+
+    .cert-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cert-media {
+        justify-content: flex-start;
+    }
+
+    .cert-media > * {
+        margin-left: 0;
+    }
+
+}

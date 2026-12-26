@@ -1,0 +1,688 @@
+
+/* ==================================================
+   PDF VIEWER COMPONENT
+   Reusable PDF Thumbnail & Lightbox
+   ================================================== */
+
+
+/* ==================================================
+   01. PDF THUMBNAIL
+   ================================================== */
+
+.pdf-thumbnail {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 130px;
+    height: 170px;
+
+    flex: 0 0 130px;
+
+    padding: 0;
+    margin: 0;
+
+    overflow: hidden;
+
+    background: var(--surface, #111f2e);
+
+    border: 1px solid var(--line, #25364a);
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.pdf-thumbnail:hover {
+    border-color: var(--accent-light, #61b2ff);
+
+    box-shadow: 0 4px 20px rgba(22, 117, 210, 0.2);
+
+    transform: translateY(-2px);
+}
+
+.pdf-thumbnail:focus-visible {
+    outline: 2px solid var(--accent-light, #61b2ff);
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   02. PDF PREVIEW CANVAS
+   ================================================== */
+
+.pdf-preview {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: var(--surface, #111f2e);
+}
+
+
+/* ==================================================
+   03. PDF BADGE
+   ================================================== */
+
+.pdf-badge {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 7px 4px;
+
+    background: rgba(11, 21, 34, 0.94);
+
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   04. PDF EXPAND ICON
+   ================================================== */
+
+.pdf-expand {
+    position: absolute;
+
+    top: 7px;
+    right: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    background: var(--accent, #1675d2);
+
+    color: #ffffff;
+
+    border-radius: 5px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   05. PDF THUMBNAIL LOADING & ERROR
+   ================================================== */
+
+.pdf-thumbnail:not([data-rendered="true"])::before {
+    content: "PDF";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: var(--accent-light, #61b2ff);
+
+    font-size: 24px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    pointer-events: none;
+}
+
+.pdf-thumbnail:not([data-rendered="true"]) .pdf-preview {
+    visibility: hidden;
+}
+
+.pdf-thumbnail.pdf-error {
+    background: var(--surface, #111f2e);
+}
+
+
+/* ==================================================
+   06. PDF LIGHTBOX
+   ================================================== */
+
+.pdf-lightbox {
+    position: fixed;
+
+    inset: 0;
+
+    width: min(1000px, calc(100vw - 40px));
+    height: min(900px, calc(100dvh - 40px));
+
+    max-width: none;
+    max-height: none;
+
+    margin: auto;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: var(--surface, #111f2e);
+    color: var(--text, #f1f5fa);
+
+    border: 1px solid var(--line, #25364a);
+    border-radius: 14px;
+
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+
+    box-sizing: border-box;
+}
+
+.pdf-lightbox:not([open]) {
+    display: none;
+}
+
+.pdf-lightbox[open] {
+    display: block;
+
+    animation: pdfFadeIn 0.2s ease;
+}
+
+.pdf-lightbox::backdrop {
+    background: rgba(3, 8, 15, 0.85);
+
+    backdrop-filter: blur(5px);
+}
+
+body.pdf-open {
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   07. PDF DIALOG LAYOUT
+   ================================================== */
+
+.pdf-dialog {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   08. PDF HEADER
+   ================================================== */
+
+.pdf-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    flex-shrink: 0;
+
+    padding: 16px 20px;
+
+    background: var(--surface, #111f2e);
+
+    border-bottom: 1px solid var(--line, #25364a);
+}
+
+.pdf-heading {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.pdf-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--accent-light, #61b2ff);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+}
+
+.pdf-header h3 {
+    margin: 0;
+
+    color: var(--text, #f1f5fa);
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   09. PDF CLOSE BUTTON
+   ================================================== */
+
+.pdf-close {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: transparent;
+
+    color: var(--muted, #b4c2d2);
+
+    border: 1px solid var(--line, #25364a);
+    border-radius: 7px;
+
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.pdf-close:hover {
+    background: rgba(239, 68, 68, 0.12);
+
+    color: #f87171;
+
+    border-color: #ef4444;
+}
+
+
+/* ==================================================
+   10. PDF DOCUMENT CONTENT
+   ================================================== */
+
+.pdf-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    flex: 1 1 0;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 16px;
+
+    overflow: auto;
+
+    box-sizing: border-box;
+
+    background: #070e17;
+
+    overscroll-behavior: contain;
+
+    touch-action: pan-x pan-y;
+
+    scrollbar-width: thin;
+    scrollbar-color: #33465c #070e17;
+}
+
+#pdf-canvas {
+    display: block;
+
+    flex-shrink: 0;
+
+    max-width: none;
+    max-height: none;
+
+    margin: auto;
+
+    background: #ffffff;
+
+    box-shadow: 0 5px 24px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ==================================================
+   11. PDF LOADING STATUS
+   ================================================== */
+
+#pdf-status {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: max-content;
+    max-width: 85%;
+
+    margin: 0;
+    padding: 10px 16px;
+
+    background: rgba(11, 21, 34, 0.95);
+
+    color: var(--muted, #b4c2d2);
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+#pdf-status:empty {
+    display: none;
+}
+
+
+/* ==================================================
+   12. PDF TOOLBAR
+   ================================================== */
+
+.pdf-toolbar {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    flex-wrap: wrap;
+
+    gap: 28px;
+
+    padding: 12px 20px;
+
+    background: var(--surface, #111f2e);
+
+    border-top: 1px solid var(--line, #25364a);
+}
+
+
+/* ==================================================
+   13. PAGE NAVIGATION & ZOOM
+   ================================================== */
+
+.pdf-navigation,
+.pdf-zoom {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.pdf-nav-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    background: var(--bg, #0b1522);
+
+    color: var(--text, #f1f5fa);
+
+    border: 1px solid var(--line, #25364a);
+    border-radius: 7px;
+
+    font-size: 19px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.pdf-nav-btn:hover:not(:disabled) {
+    background: var(--accent, #1675d2);
+
+    border-color: var(--accent, #1675d2);
+
+    color: #ffffff;
+}
+
+.pdf-nav-btn:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+}
+
+.pdf-nav-btn:focus-visible,
+.pdf-close:focus-visible {
+    outline: 2px solid var(--accent-light, #61b2ff);
+
+    outline-offset: 2px;
+}
+
+
+/* ==================================================
+   14. PAGE & ZOOM INDICATOR
+   ================================================== */
+
+#pdf-page-info,
+#pdf-zoom-info {
+    min-width: 48px;
+
+    color: var(--muted, #b4c2d2);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   15. CERTIFICATION INTEGRATION
+   ================================================== */
+
+.cert-media .pdf-thumbnail {
+    width: 130px;
+    height: 170px;
+
+    flex: 0 0 130px;
+}
+
+
+
+/* ==================================================
+   20. PDF DOCUMENT LIST
+   ================================================== */
+
+.pdf-document-list {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 10px;
+
+    padding: 4px;
+    margin: 0;
+
+    overflow-x: auto;
+}
+
+.pdf-document-list::before {
+    content: "";
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.pdf-document-list .pdf-thumbnail {
+    flex-shrink: 0;
+}
+
+
+
+/* ==================================================
+   16. ANIMATION
+   ================================================== */
+
+@keyframes pdfFadeIn {
+    from {
+        opacity: 0;
+
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+/* ==================================================
+   17. RESPONSIVE - TABLET
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .pdf-lightbox {
+        width: calc(100vw - 24px);
+        height: calc(100dvh - 24px);
+
+        border-radius: 10px;
+    }
+
+    .pdf-header {
+        padding: 12px 16px;
+    }
+
+    .pdf-header h3 {
+        font-size: 14px;
+    }
+
+    .pdf-toolbar {
+        gap: 20px;
+
+        padding: 12px;
+    }
+
+}
+
+
+/* ==================================================
+   18. RESPONSIVE - MOBILE
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .pdf-lightbox {
+        width: calc(100vw - 12px);
+        height: calc(100dvh - 12px);
+
+        border-radius: 8px;
+    }
+
+    .pdf-header {
+        padding: 12px;
+    }
+
+    .pdf-label {
+        font-size: 9px;
+    }
+
+    .pdf-header h3 {
+        font-size: 13px;
+    }
+
+    .pdf-close {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pdf-toolbar {
+        gap: 16px;
+
+        padding: 10px;
+    }
+
+    .pdf-navigation,
+    .pdf-zoom {
+        gap: 7px;
+    }
+
+    .pdf-nav-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    #pdf-page-info,
+    #pdf-zoom-info {
+        min-width: 40px;
+
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==================================================
+   19. REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pdf-lightbox[open] {
+        animation: none;
+    }
+
+    .pdf-thumbnail,
+    .pdf-nav-btn,
+    .pdf-close {
+        transition: none;
+    }
+
+    .pdf-thumbnail:hover {
+        transform: none;
+    }
+
+}

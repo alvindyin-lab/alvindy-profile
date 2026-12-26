@@ -1,0 +1,14 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context=vm.createContext({window:{Portfolio:{}},URL});
+for(const f of ['assets/js/core/utils.js','assets/js/services/content.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context);
+const P=context.window.Portfolio;
+const dir=process.argv[2];if(!dir)throw Error('Usage: node tests/content.test.cjs PATH_TO_JSON_BACKUP');
+const sections=['profile','education','skills','experience','awards','certifications','projects','settings'];
+const rows=sections.map(section=>({section,data:JSON.parse(fs.readFileSync(`${dir}/${section}.json`,'utf8'))}));
+const data=P.content.validate(P.content.merge(rows));
+assert.equal(Object.keys(data).length,13);
+assert.equal(JSON.stringify(P.content.split(data)),JSON.stringify(rows));
+assert.throws(()=>P.content.merge(rows.slice(1)),/Data tidak lengkap/);
+assert.throws(()=>P.utils.media('javascript:alert(1)'));
+assert.throws(()=>P.utils.media('assets/../secret'));
+console.log('PASS: 8 sections, 13 keys, lossless mapping, missing section and unsafe media rejection.');
