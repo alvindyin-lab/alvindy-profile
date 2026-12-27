@@ -2,6 +2,9 @@
 /* ==================================================
    BACKEND CONFIGURATION
    Personal Portfolio — Supabase
+
+   Architecture : Hybrid Modular Architecture
+   Session      : Persistent Authentication
 ================================================== */
 
 
@@ -72,9 +75,26 @@ window.Portfolio.backend = Object.freeze({
 
     security: Object.freeze({
 
+        // Authorized Administrator
+
         adminUid: '2229b40a-1efd-4144-bbc2-e319062eefa5',
 
+
+        // Password Requirements
+
         minPasswordLength: 8,
+
+
+        // Persistent Authentication
+
+        persistSession: true,
+
+        autoRefreshToken: true,
+
+
+        // Idle Session Management
+
+        enableIdleTimeout: false,
 
         sessionTimeout: 15 * 60 * 1000
 
