@@ -1,0 +1,1419 @@
+
+/* ==========================================================
+   DASHBOARD.CSS
+   Personal Portfolio — Admin Dashboard
+
+   Architecture : Modular CSS
+   Theme        : Modern Dark Navy
+   Scope        : Dashboard Menu
+   Dependency   : admin.css
+========================================================== */
+
+
+/* ==========================================================
+   01. DASHBOARD DESIGN TOKENS
+========================================================== */
+
+.dashboard-view {
+
+    /* 01.1. Shared Design Tokens */
+
+    --dash-primary: var(--admin-primary, #1688ff);
+    --dash-accent: var(--admin-accent, #38bdf8);
+    --dash-text: var(--admin-text, #f1f5ff);
+    --dash-muted: var(--admin-text-secondary, #c4d1e7);
+    --dash-border: var(--admin-border, #294775);
+
+
+    /* 01.2. Dashboard Colors */
+
+    --dash-purple: #c4a0ff;
+    --dash-blue: #67d5ff;
+    --dash-green: #86efac;
+    --dash-warning: #fbbf24;
+
+
+    /* 01.3. Layout Configuration */
+
+    --dash-panel-padding: 30px;
+    --dash-panel-radius: 24px;
+    --dash-card-radius: 16px;
+    --dash-card-gap: 24px;
+    --dash-icon-size: 62px;
+
+    min-width: 0;
+
+    color: var(--dash-text);
+
+}
+
+
+/* ==========================================================
+   02. DASHBOARD PAGE HEADING
+========================================================== */
+
+.dashboard-view .dashboard-heading {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin: 0 0 24px;
+
+    padding: 0 0 20px;
+
+}
+
+
+/* 02.1. Heading Title */
+
+.dashboard-view .dashboard-heading h1 {
+
+    margin: 0;
+
+    font-size: clamp(28px, 3vw, 36px);
+
+    font-weight: 700;
+
+    letter-spacing: -.6px;
+
+    line-height: 1.3;
+
+}
+
+
+/* 02.2. Heading Icon */
+
+.dashboard-view .dashboard-heading svg {
+
+    width: 32px;
+
+    height: 32px;
+
+    color: var(--dash-primary);
+
+}
+
+
+/* 02.3. Decorative Underline */
+
+.dashboard-view .dashboard-heading::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 145px;
+
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+
+        90deg,
+
+        #38bdf8,
+
+        #1688ff 35%,
+
+        rgba(22, 136, 255, .15) 75%,
+
+        transparent
+
+    );
+
+}
+
+
+/* ==========================================================
+   03. MAIN DASHBOARD PANEL
+========================================================== */
+
+.dashboard-view .dashboard-panel {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: var(--dash-panel-padding);
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 100% 0%,
+
+            rgba(23, 89, 194, .18),
+
+            transparent 50%
+
+        ),
+
+        radial-gradient(
+
+            ellipse at 50% 100%,
+
+            rgba(13, 111, 218, .13),
+
+            transparent 55%
+
+        ),
+
+        linear-gradient(
+
+            135deg,
+
+            #111e43,
+
+            #0a1936 55%,
+
+            #0b2346
+
+        );
+
+    border: 1px solid transparent;
+
+    border-radius: var(--dash-panel-radius);
+
+    background-clip: padding-box;
+
+    box-shadow:
+
+        0 0 0 1px #3288ef,
+
+        inset 0 0 30px rgba(26, 111, 255, .09),
+
+        0 12px 35px rgba(0, 0, 0, .20);
+
+}
+
+
+/* ==========================================================
+   04. PANEL WAVE DECORATION
+========================================================== */
+
+.dashboard-view .dashboard-panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -120px;
+
+    right: -50px;
+
+    width: 400px;
+
+    height: 210px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+
+        120deg,
+
+        transparent 15%,
+
+        rgba(15, 79, 190, .10) 35%,
+
+        rgba(0, 126, 255, .35) 65%,
+
+        rgba(0, 202, 255, .65) 82%,
+
+        transparent 100%
+
+    );
+
+    transform: rotate(-19deg);
+
+    pointer-events: none;
+
+}
+
+
+.dashboard-view .dashboard-panel::after {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -142px;
+
+    right: -20px;
+
+    width: 410px;
+
+    height: 210px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+
+        135deg,
+
+        #101d43,
+
+        #102b55
+
+    );
+
+    transform: rotate(-19deg);
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================================
+   05. SECTION HEADER COMPONENT
+========================================================== */
+
+.dashboard-view .dashboard-section-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 24px;
+
+}
+
+
+/* 05.1. Section Icon */
+
+.dashboard-view .dashboard-section-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: var(--dash-icon-size);
+
+    height: var(--dash-icon-size);
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+
+        145deg,
+
+        #193d74,
+
+        #142b55
+
+    );
+
+    color: var(--dash-blue);
+
+}
+
+
+.dashboard-view .dashboard-section-icon svg {
+
+    width: 32px;
+
+    height: 32px;
+
+}
+
+
+/* 05.2. Section Typography */
+
+.dashboard-view .dashboard-section-header h2,
+
+.dashboard-view .dashboard-section-content h2 {
+
+    margin: 0 0 5px;
+
+    color: var(--dash-text);
+
+    font-size: clamp(19px, 1.8vw, 25px);
+
+    font-weight: 700;
+
+    letter-spacing: -.3px;
+
+    line-height: 1.3;
+
+}
+
+
+.dashboard-view .dashboard-section-header p,
+
+.dashboard-view .dashboard-section-content > p {
+
+    margin: 0;
+
+    color: var(--dash-muted);
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================================
+   06. STATISTICS GRID
+========================================================== */
+
+.dashboard-view .dashboard-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: var(--dash-card-gap);
+
+}
+
+
+/* ==========================================================
+   07. STATISTICS CARD COMPONENT
+========================================================== */
+
+.dashboard-view .dashboard-stat-card {
+
+    /* Default Card Tokens */
+
+    --stat-background: #142849;
+    --stat-border: #31527c;
+    --stat-icon-background: #1c3b6a;
+    --stat-icon-color: var(--dash-blue);
+    --stat-glow: rgba(22, 136, 255, .12);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    min-width: 0;
+
+    min-height: 104px;
+
+    padding: 16px 24px;
+
+    background: var(--stat-background);
+
+    border: 1px solid var(--stat-border);
+
+    border-radius: var(--dash-card-radius);
+
+    box-shadow:
+
+        inset 0 0 22px var(--stat-glow);
+
+    transition:
+
+        transform var(--admin-transition, 180ms ease),
+
+        box-shadow var(--admin-transition, 180ms ease),
+
+        border-color var(--admin-transition, 180ms ease);
+
+}
+
+
+@media (hover: hover) {
+
+    .dashboard-view .dashboard-stat-card:hover {
+
+        transform: translateY(-3px);
+
+        box-shadow:
+
+            inset 0 0 24px var(--stat-glow),
+
+            0 6px 22px var(--stat-glow);
+
+    }
+
+}
+
+
+/* ==========================================================
+   08. STATISTICS CARD VARIANTS
+========================================================== */
+
+/* 08.1. Experience — Purple */
+
+.dashboard-view .dashboard-stat-card--experience {
+
+    --stat-background:
+
+        linear-gradient(
+
+            125deg,
+
+            #302653,
+
+            #20294e 65%,
+
+            #182b50
+
+        );
+
+    --stat-border: #8061c9;
+
+    --stat-icon-background:
+
+        linear-gradient(
+
+            145deg,
+
+            #59458e,
+
+            #3b3677
+
+        );
+
+    --stat-icon-color: #d1b0ff;
+
+    --stat-glow: rgba(153, 106, 255, .13);
+
+}
+
+
+/* 08.2. Projects — Blue */
+
+.dashboard-view .dashboard-stat-card--projects {
+
+    --stat-background:
+
+        linear-gradient(
+
+            125deg,
+
+            #173d72,
+
+            #102c55
+
+        );
+
+    --stat-border: #2389ec;
+
+    --stat-icon-background:
+
+        linear-gradient(
+
+            145deg,
+
+            #1c65aa,
+
+            #19487e
+
+        );
+
+    --stat-icon-color: #9deaff;
+
+    --stat-glow: rgba(22, 136, 255, .17);
+
+}
+
+
+/* 08.3. Awards — Green */
+
+.dashboard-view .dashboard-stat-card--awards {
+
+    --stat-background:
+
+        linear-gradient(
+
+            125deg,
+
+            #12505b,
+
+            #103044
+
+        );
+
+    --stat-border: #13a995;
+
+    --stat-icon-background:
+
+        linear-gradient(
+
+            145deg,
+
+            #207b73,
+
+            #16544f
+
+        );
+
+    --stat-icon-color: #a7f3b4;
+
+    --stat-glow: rgba(16, 185, 129, .13);
+
+}
+
+
+/* ==========================================================
+   09. STATISTICS CARD ICON
+========================================================== */
+
+.dashboard-view .dashboard-stat-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 66px;
+
+    height: 66px;
+
+    background: var(--stat-icon-background);
+
+    border-radius: 20px;
+
+    color: var(--stat-icon-color);
+
+}
+
+
+.dashboard-view .dashboard-stat-icon svg {
+
+    width: 34px;
+
+    height: 34px;
+
+}
+
+
+/* ==========================================================
+   10. STATISTICS CARD CONTENT
+========================================================== */
+
+.dashboard-view .dashboard-stat-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    min-width: 0;
+
+}
+
+
+.dashboard-view .dashboard-stat-value {
+
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 36px;
+
+    font-weight: 750;
+
+    font-variant-numeric: tabular-nums;
+
+    letter-spacing: -.8px;
+
+    line-height: 1.1;
+
+}
+
+
+.dashboard-view .dashboard-stat-label {
+
+    display: block;
+
+    color: var(--dash-muted);
+
+    font-size: 17px;
+
+    font-weight: 450;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   11. DASHBOARD SECTION DIVIDER
+========================================================== */
+
+.dashboard-view .dashboard-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    margin: 26px 0 22px;
+
+    border: 0;
+
+    background: linear-gradient(
+
+        90deg,
+
+        #294775,
+
+        #416a9d 50%,
+
+        #294775
+
+    );
+
+}
+
+
+/* ==========================================================
+   12. SECONDARY CONTENT GRID
+========================================================== */
+
+.dashboard-view .dashboard-secondary-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.15fr)
+
+        minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 32px;
+
+}
+
+
+/* ==========================================================
+   13. SECONDARY SECTION COMPONENTS
+========================================================== */
+
+.dashboard-view .dashboard-publication,
+
+.dashboard-view .dashboard-public-website {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    min-width: 0;
+
+}
+
+
+.dashboard-view .dashboard-section-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.dashboard-view .dashboard-section-content h2 {
+
+    font-size: clamp(19px, 1.7vw, 23px);
+
+    margin-bottom: 10px;
+
+}
+
+
+/* ==========================================================
+   14. PUBLICATION STATUS COMPONENT
+========================================================== */
+
+.dashboard-view .dashboard-publication-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 46px;
+
+    margin: 12px 0 14px;
+
+    padding: 10px 14px;
+
+    border: 1px solid var(--dash-border);
+
+    border-radius: 11px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+}
+
+
+.dashboard-view .dashboard-publication-status svg {
+
+    width: 22px;
+
+    height: 22px;
+
+}
+
+
+/* 14.1. Clean Publication State */
+
+.dashboard-view .dashboard-publication-status--clean {
+
+    background: linear-gradient(
+
+        120deg,
+
+        rgba(16, 104, 75, .26),
+
+        rgba(16, 75, 78, .40)
+
+    );
+
+    border-color: #4ade80;
+
+    color: #e4ffed;
+
+    box-shadow:
+
+        inset 0 0 14px rgba(74, 222, 128, .08);
+
+}
+
+
+.dashboard-view .dashboard-publication-status--clean svg {
+
+    color: var(--dash-green);
+
+}
+
+
+/* 14.2. Pending Publication State */
+
+.dashboard-view .dashboard-publication-status--pending {
+
+    background: linear-gradient(
+
+        120deg,
+
+        rgba(146, 94, 15, .25),
+
+        rgba(110, 74, 20, .28)
+
+    );
+
+    border-color: var(--dash-warning);
+
+    color: #fef3c7;
+
+}
+
+
+.dashboard-view .dashboard-publication-status--pending svg {
+
+    color: var(--dash-warning);
+
+}
+
+
+/* ==========================================================
+   15. PUBLICATION INFORMATION NOTE
+========================================================== */
+
+.dashboard-view .dashboard-publication-note {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin: 0;
+
+    color: var(--dash-muted);
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+}
+
+
+.dashboard-view .dashboard-publication-note svg {
+
+    width: 19px;
+
+    height: 19px;
+
+    margin-top: 2px;
+
+    color: #d5e4ff;
+
+}
+
+
+/* ==========================================================
+   16. PUBLIC WEBSITE SECTION
+========================================================== */
+
+.dashboard-view .dashboard-public-website {
+
+    padding-left: 32px;
+
+    border-left: 1px solid #31517b;
+
+}
+
+
+.dashboard-view .dashboard-public-website
+
+.dashboard-section-content > p {
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================================
+   17. PUBLIC WEBSITE BUTTON
+========================================================== */
+
+.dashboard-view .dashboard-website-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 54px;
+
+    padding: 12px 18px;
+
+    background: linear-gradient(
+
+        110deg,
+
+        #0794ef,
+
+        #0765d5 55%,
+
+        #1648ae
+
+    );
+
+    border: 1px solid #40b5ff;
+
+    border-radius: 13px;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 650;
+
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    box-shadow:
+
+        inset 0 0 12px rgba(90, 200, 255, .14),
+
+        0 5px 20px rgba(0, 112, 255, .14);
+
+    transition:
+
+        background var(--admin-transition, 180ms ease),
+
+        border-color var(--admin-transition, 180ms ease),
+
+        box-shadow var(--admin-transition, 180ms ease),
+
+        transform var(--admin-transition, 180ms ease);
+
+}
+
+
+/* 17.1. Button Icons */
+
+.dashboard-view .dashboard-website-button svg {
+
+    width: 23px;
+
+    height: 23px;
+
+    flex-shrink: 0;
+
+}
+
+
+.dashboard-view .dashboard-website-button svg:last-child {
+
+    width: 19px;
+
+    height: 19px;
+
+    margin-left: auto;
+
+}
+
+
+/* 17.2. Hover State */
+
+.dashboard-view .dashboard-website-button:hover {
+
+    background: linear-gradient(
+
+        110deg,
+
+        #20aaff,
+
+        #187ce8 55%,
+
+        #205dc6
+
+    );
+
+    border-color: #8edbff;
+
+    color: #ffffff;
+
+    box-shadow:
+
+        0 0 24px rgba(22, 136, 255, .28);
+
+}
+
+
+/* 17.3. Active State */
+
+.dashboard-view .dashboard-website-button:active {
+
+    transform: translateY(1px);
+
+}
+
+
+/* 17.4. Keyboard Accessibility */
+
+.dashboard-view .dashboard-website-button:focus-visible {
+
+    outline: 2px solid var(--dash-accent);
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================================
+   18. RESPONSIVE — LARGE LAPTOP
+========================================================== */
+
+@media (max-width: 1440px) {
+
+    .dashboard-view {
+
+        --dash-panel-padding: 26px;
+
+        --dash-card-gap: 20px;
+
+        --dash-icon-size: 56px;
+
+    }
+
+    .dashboard-view .dashboard-stat-card {
+
+        gap: 16px;
+
+        padding: 16px 20px;
+
+    }
+
+    .dashboard-view .dashboard-stat-icon {
+
+        width: 58px;
+
+        height: 58px;
+
+    }
+
+    .dashboard-view .dashboard-secondary-grid {
+
+        gap: 24px;
+
+    }
+
+    .dashboard-view .dashboard-public-website {
+
+        padding-left: 24px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   19. RESPONSIVE — LAPTOP
+========================================================== */
+
+@media (max-width: 1200px) {
+
+    .dashboard-view {
+
+        --dash-panel-padding: 24px;
+
+        --dash-card-gap: 14px;
+
+        --dash-icon-size: 52px;
+
+    }
+
+    .dashboard-view .dashboard-stat-card {
+
+        gap: 12px;
+
+        padding: 14px;
+
+    }
+
+    .dashboard-view .dashboard-stat-icon {
+
+        width: 48px;
+
+        height: 48px;
+
+        border-radius: 14px;
+
+    }
+
+    .dashboard-view .dashboard-stat-icon svg {
+
+        width: 26px;
+
+        height: 26px;
+
+    }
+
+    .dashboard-view .dashboard-stat-value {
+
+        font-size: 30px;
+
+    }
+
+    .dashboard-view .dashboard-stat-label {
+
+        font-size: 14px;
+
+    }
+
+    .dashboard-view .dashboard-secondary-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
+    }
+
+    .dashboard-view .dashboard-public-website {
+
+        padding-top: 24px;
+
+        padding-left: 0;
+
+        border-top: 1px solid var(--dash-border);
+
+        border-left: 0;
+
+    }
+
+}
+
+
+/* ==========================================================
+   20. RESPONSIVE — TABLET
+========================================================== */
+
+@media (max-width: 1000px) {
+
+    .dashboard-view .dashboard-stat-card {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+    }
+
+    .dashboard-view .dashboard-panel::before,
+
+    .dashboard-view .dashboard-panel::after {
+
+        opacity: .65;
+
+    }
+
+}
+
+
+/* ==========================================================
+   21. RESPONSIVE — MOBILE
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-view {
+
+        --dash-panel-padding: 20px;
+
+        --dash-panel-radius: 18px;
+
+        --dash-card-gap: 12px;
+
+        --dash-icon-size: 46px;
+
+    }
+
+    .dashboard-view .dashboard-heading {
+
+        gap: 12px;
+
+        margin-bottom: 20px;
+
+        padding-bottom: 16px;
+
+    }
+
+    .dashboard-view .dashboard-heading svg {
+
+        width: 27px;
+
+        height: 27px;
+
+    }
+
+    .dashboard-view .dashboard-heading h1 {
+
+        font-size: 28px;
+
+    }
+
+    .dashboard-view .dashboard-section-header {
+
+        gap: 14px;
+
+        margin-bottom: 20px;
+
+    }
+
+    .dashboard-view .dashboard-section-icon svg {
+
+        width: 25px;
+
+        height: 25px;
+
+    }
+
+    .dashboard-view .dashboard-stats {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .dashboard-view .dashboard-stat-card {
+
+        flex-direction: row;
+
+        align-items: center;
+
+        min-height: 90px;
+
+        gap: 18px;
+
+        padding: 16px;
+
+    }
+
+    .dashboard-view .dashboard-stat-icon {
+
+        width: 54px;
+
+        height: 54px;
+
+    }
+
+    .dashboard-view .dashboard-stat-value {
+
+        font-size: 30px;
+
+    }
+
+    .dashboard-view .dashboard-stat-label {
+
+        font-size: 15px;
+
+    }
+
+    .dashboard-view .dashboard-publication,
+
+    .dashboard-view .dashboard-public-website {
+
+        gap: 14px;
+
+    }
+
+    .dashboard-view .dashboard-website-button {
+
+        min-height: 48px;
+
+        font-size: 14px;
+
+    }
+
+    .dashboard-view .dashboard-panel::before,
+
+    .dashboard-view .dashboard-panel::after {
+
+        opacity: .4;
+
+    }
+
+}
+
+
+/* ==========================================================
+   22. RESPONSIVE — SMALL MOBILE
+========================================================== */
+
+@media (max-width: 480px) {
+
+    .dashboard-view {
+
+        --dash-panel-padding: 16px;
+
+        --dash-icon-size: 42px;
+
+    }
+
+    .dashboard-view .dashboard-section-header h2 {
+
+        font-size: 19px;
+
+    }
+
+    .dashboard-view .dashboard-section-header p {
+
+        font-size: 13px;
+
+    }
+
+    .dashboard-view .dashboard-section-content h2 {
+
+        font-size: 18px;
+
+    }
+
+    .dashboard-view .dashboard-publication,
+
+    .dashboard-view .dashboard-public-website {
+
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+
+    }
+
+    .dashboard-view .dashboard-publication-status,
+
+    .dashboard-view .dashboard-publication-note {
+
+        font-size: 13px;
+
+    }
+
+    .dashboard-view .dashboard-website-button {
+
+        padding: 12px;
+
+        gap: 8px;
+
+    }
+
+    .dashboard-view .dashboard-panel::before,
+
+    .dashboard-view .dashboard-panel::after {
+
+        display: none;
+
+    }
+
+}
+
+
+/* ==========================================================
+   23. REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-view .dashboard-stat-card,
+
+    .dashboard-view .dashboard-website-button {
+
+        transition: none;
+
+    }
+
+    .dashboard-view .dashboard-stat-card:hover,
+
+    .dashboard-view .dashboard-website-button:active {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* ==========================================================
+   END OF DASHBOARD.CSS
+========================================================== */
