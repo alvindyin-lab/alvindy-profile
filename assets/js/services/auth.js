@@ -3,9 +3,10 @@
    AUTH.JS
    Personal Portfolio — Authentication Service
 
-   Architecture : ES Module
-   Provider     : Supabase Authentication
-   Session      : Persistent Authentication
+   Architecture  : ES Module
+   Provider      : Supabase Authentication
+   Session       : Persistent Authentication
+   Authorization : Database RPC
 ========================================================== */
 
 
@@ -40,18 +41,27 @@ export function getUser() {
    03. ADMINISTRATOR VALIDATION
 ========================================================== */
 
-function validateAdministrator(account) {
+function validateAccount(account) {
 
-    if (
-        !account ||
-        account.id !== P.backend.security.adminUid
-    ) {
+    if (!account?.id) {
+
         throw new Error(
-            "Akun bukan administrator. Periksa UID konfigurasi."
+            "Akun pengguna tidak valid."
         );
+
     }
 
     return account;
+
+}
+
+
+async function authorizeAdministrator(account) {
+
+    validateAccount(account);
+
+    // Server-side administrator authorization
+    return await P.content.load();
 
 }
 
@@ -62,16 +72,34 @@ function validateAdministrator(account) {
 
 async function initializeSession(account) {
 
-    // Validate administrator identity
-    const administrator = validateAdministrator(account);
+    const result = await authorizeAdministrator(account);
 
-    // Load portfolio content from Supabase
-    const result = await P.content.load();
-
-    // Set authenticated administrator
-    user = administrator;
+    // Set local state only after authorization succeeds
+    user = account;
 
     return result;
+
+}
+
+
+async function rejectSession(auth) {
+
+    user = null;
+
+    const { error } = await auth.signOut({
+
+        scope: "local"
+
+    });
+
+    if (error) {
+
+        console.warn(
+            "Gagal membersihkan sesi:",
+            error.message
+        );
+
+    }
 
 }
 
@@ -99,7 +127,7 @@ export async function login(email, password) {
     if (error) throw error;
 
 
-    /* 05.2. Initialize Administrator */
+    /* 05.2. Authorize Administrator */
 
     try {
 
@@ -107,11 +135,7 @@ export async function login(email, password) {
 
     } catch (error) {
 
-        user = null;
-
-        await auth.signOut({
-            scope: "local"
-        });
+        await rejectSession(auth);
 
         throw error;
 
@@ -167,26 +191,23 @@ export async function restoreSession() {
     }
 
 
-    /* 06.3. Validate Administrator UID */
+    /* 06.3. Authorize and Restore Session */
 
     try {
 
-        validateAdministrator(userData.user);
+        return await initializeSession(userData.user);
 
     } catch (error) {
 
-        await auth.signOut({
-            scope: "local"
-        });
+        if (error.code === "42501") {
+
+            await rejectSession(auth);
+
+        }
 
         throw error;
 
     }
-
-
-    /* 06.4. Restore Administrator Session */
-
-    return await initializeSession(userData.user);
 
 }
 
@@ -239,6 +260,7 @@ export async function changePassword(
         P.backend.security.minPasswordLength;
 
     if (
+        typeof newPassword !== "string" ||
         newPassword.length < minLength ||
         newPassword === oldPassword
     ) {
@@ -255,6 +277,8 @@ export async function changePassword(
 
     const auth = P.supabase.getAuth();
 
+    const currentUserId = user.id;
+
     const { data, error } =
         await auth.signInWithPassword({
 
@@ -265,10 +289,33 @@ export async function changePassword(
 
     if (error) throw error;
 
-    validateAdministrator(data.user);
+
+    /* 08.4. Revalidate Administrator Authorization */
+
+    try {
+
+        const account = validateAccount(data.user);
+
+        if (account.id !== currentUserId) {
+
+            throw new Error(
+                "Identitas sesi tidak sesuai."
+            );
+
+        }
+
+        await authorizeAdministrator(account);
+
+    } catch (error) {
+
+        await rejectSession(auth);
+
+        throw error;
+
+    }
 
 
-    /* 08.4. Update Password */
+    /* 08.5. Update Password */
 
     const result = await auth.updateUser({
 
@@ -279,9 +326,9 @@ export async function changePassword(
     if (result.error) throw result.error;
 
 
-    /* 08.5. Update Administrator State */
+    /* 08.6. Update Administrator State */
 
-    user = validateAdministrator(result.data.user);
+    user = validateAccount(result.data.user);
 
 }
 
