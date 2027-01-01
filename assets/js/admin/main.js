@@ -525,8 +525,8 @@ async function logout() {
    11. CONTENT PUBLICATION
 ========================================================== */
 
-async function publish() {
 
+async function publish() {
 
     /* 11.1. Busy State Validation */
 
@@ -538,11 +538,8 @@ async function publish() {
     if (!auth.isAuthenticated()) {
 
         notify(
-
             'Sesi administrator tidak aktif.',
-
             'error'
-
         );
 
         return;
@@ -550,16 +547,27 @@ async function publish() {
     }
 
 
-    /* 11.3. Draft Validation */
+    /* 11.3. Draft and Revision Validation */
 
     if (!changed()) {
 
         notify(
-
             'Tidak ada perubahan untuk dipublikasikan.',
-
             'info'
+        );
 
+        return;
+
+    }
+
+    if (
+        typeof revision !== 'string' ||
+        !/^[1-9][0-9]*$/.test(revision)
+    ) {
+
+        notify(
+            'Revision tidak valid. Periksa sesi administrator.',
+            'error'
         );
 
         return;
@@ -570,18 +578,12 @@ async function publish() {
     /* 11.4. Publication Confirmation */
 
     if (!confirm(
-
         'Publikasikan seluruh draft? ' +
-
         'Media yang diunggah akan menjadi publik.'
-
     )) return;
 
 
-    let committed = false;
-
-
-    /* 11.5. Execute Publication */
+    /* 11.5. Execute Atomic Publication */
 
     try {
 
@@ -592,11 +594,8 @@ async function publish() {
             P.content.validate(snapshot);
 
             notify(
-
                 'Mengunggah media dan memublikasikan konten...',
-
                 'info'
-
             );
 
 
@@ -605,68 +604,86 @@ async function publish() {
             await storage.uploadReferenced(snapshot);
 
 
-            /* Publish Content */
+            /* Publish Content Through RPC */
 
-            await P.content.publish(
-
+            const result = await P.content.publish(
                 snapshot,
-
                 revision
-
             );
 
-            committed = true;
 
-            baseline = JSON.stringify(snapshot);
+            /* Validate Publication Response */
 
-            storage.clear();
+            if (
+                result?.success !== true ||
+                typeof result.revision !== 'string' ||
+                !/^[1-9][0-9]*$/.test(result.revision)
+            ) {
+
+                revision = null;
+
+                throw new Error(
+                    'Respons publikasi tidak valid. ' +
+                    'Periksa status konten sebelum publikasi ulang.'
+                );
+
+            }
 
 
-            /* Reload Published Content */
+            /* Synchronize Application State */
 
-            const result = await P.content.load();
-
-            draft = result.content;
+            draft = snapshot;
 
             revision = result.revision;
 
             baseline = JSON.stringify(draft);
 
+
+            /* Clear Pending Media */
+
+            storage.clear();
+
+
+            /* Publication Success */
+
             notify(
-
                 'Publikasi berhasil. Muat ulang website publik.',
-
                 'success'
-
             );
 
         });
 
     } catch (error) {
 
-        if (committed) {
 
-            await lock(
+        /* 11.6. Revision Conflict Handling */
 
-                'Publikasi berhasil, tetapi pemuatan ulang gagal. ' +
+        if (error?.code === '40001') {
 
-                'Silakan login kembali.',
+            console.warn('Publication conflict:', error);
 
+            notify(
+                'Konten telah berubah pada sesi lain. ' +
+                'Draft Anda tetap tersimpan dalam sesi ini. ' +
+                'Salin perubahan sebelum memuat ulang data.',
                 'warning'
-
             );
 
-            return;
+        } else {
+
+            fail(error);
 
         }
 
-        fail(error);
-
     }
+
+
+    /* 11.7. Refresh Administrator Interface */
 
     render();
 
 }
+
 
 
 /* ==========================================================
